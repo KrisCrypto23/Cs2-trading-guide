@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 — Гайд по трейдингу скинами</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Exo+2:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cs-gold: #c9a227;
+    --cs-gold2: #f0c040;
+    --cs-blue: #4b9fd5;
+    --cs-blue2: #6bb8f0;
+    --cs-orange: #e8610a;
+    --cs-red: #c23b22;
+    --cs-green: #5ba85e;
+    --cs-purple: #8855cc;
+    --cs-pink: #e060a0;
+    --dark: #0a0c0f;
+    --card: #0f1318;
+    --card2: #141a22;
+    --border: #1e2a38;
+    --border2: #253040;
+    --text: #c8d8e8;
+    --muted: #607080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 90% 50% at 50% -10%, rgba(75,159,213,0.1) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(30,42,56,0.15) 40px, rgba(30,42,56,0.15) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(30,42,56,0.1) 60px, rgba(30,42,56,0.1) 61px);
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 56px 20px 36px;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 5%; right: 5%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(75,159,213,0.4), rgba(201,162,39,0.4), transparent);
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cs-blue);
+    margin-bottom: 18px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--cs-blue);
+    opacity: 0.5;
+  }
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(75,159,213,0.3);
+  }
+  .hero h1 .cs { color: var(--cs-blue2); }
+  .hero h1 .two { color: var(--cs-gold2); }
+  .hero-title2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cs-gold);
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 16px;
+    max-width: 620px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  .hb {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+  }
+  .hb-blue { background: rgba(75,159,213,0.1); border: 1px solid rgba(75,159,213,0.3); color: var(--cs-blue2); }
+  .hb-gold { background: rgba(201,162,39,0.1); border: 1px solid rgba(201,162,39,0.3); color: var(--cs-gold2); }
+  .hb-red { background: rgba(194,59,34,0.1); border: 1px solid rgba(194,59,34,0.3); color: #ff7755; }
+
+  .container { max-width: 940px; margin: 0 auto; padding: 0 20px 70px; }
+
+  /* SECTION HEADER — CS2 style */
+  .sh {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 52px 0 20px;
+    position: relative;
+  }
+  .sh-left {
+    width: 4px;
+    height: 28px;
+    background: var(--cs-gold);
+    margin-right: 14px;
+    flex-shrink: 0;
+  }
+  .sh h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #fff;
+    font-weight: 700;
+  }
+  .sh-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border2), transparent); margin-left: 16px; }
+  .sh-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    color: var(--cs-gold);
+    opacity: 0.5;
+    letter-spacing: 2px;
+    margin-left: 10px;
+  }
+
+  /* FLOAT TABLE */
+  .float-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+  .float-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: rgba(20,26,34,0.5);
+  }
+  .float-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(30,42,56,0.6);
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+  .float-table tr:last-child td { border-bottom: none; }
+  .float-table tr:hover td { background: rgba(75,159,213,0.04); }
+
+  /* WEAR BADGES */
+  .wear {
+    display: inline-block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .w-fn { background: rgba(91,168,94,0.15); border: 1px solid rgba(91,168,94,0.4); color: #7dcc80; }
+  .w-mw { background: rgba(75,159,213,0.15); border: 1px solid rgba(75,159,213,0.4); color: var(--cs-blue2); }
+  .w-ft { background: rgba(201,162,39,0.15); border: 1px solid rgba(201,162,39,0.4); color: var(--cs-gold2); }
+  .w-ww { background: rgba(232,97,10,0.15); border: 1px solid rgba(232,97,10,0.4); color: #ff9944; }
+  .w-bs { background: rgba(194,59,34,0.15); border: 1px solid rgba(194,59,34,0.4); color: #ff7755; }
+
+  .float-val { font-family: monospace; font-size: 0.78rem; color: var(--cs-gold); }
+  .price-impact { font-weight: 700; font-size: 0.82rem; }
+  .pi-up { color: #7dcc80; }
+  .pi-mid { color: var(--cs-gold2); }
+  .pi-down { color: #ff7755; }
+  .float-note { font-size: 0.77rem; color: var(--muted); }
+
+  /* RARITY */
+  .rarity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 8px;
+  }
+  .rarity-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .rarity-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+  }
+  .rc-white::before { background: #aaa; }
+  .rc-lblue::before { background: #4d79ff; }
+  .rc-blue::before { background: #4b69ff; }
+  .rc-purple::before { background: #8847ff; }
+  .rc-pink::before { background: #d32ce6; }
+  .rc-red::before { background: #eb4b4b; }
+  .rc-gold::before { background: linear-gradient(90deg, #e4ae39, #ffd700); }
+  .rc-contra::before { background: linear-gradient(90deg, #e4ae39, #e35b00); }
+  .rarity-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .rarity-en { font-size: 0.68rem; color: var(--muted); }
+  .rarity-tag {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+
+  /* INFO CARDS */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 12px;
+  }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cs-blue);
+    border-radius: 0 4px 4px 0;
+    padding: 16px 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .info-card:hover { border-left-color: var(--cs-gold); transform: translateX(3px); }
+  .ic-emoji { font-size: 1.5rem; display: block; margin-bottom: 8px; }
+  .ic-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .ic-body { font-size: 0.79rem; color: var(--muted); line-height: 1.65; }
+  .ic-tip {
+    margin-top: 10px;
+    padding: 7px 11px;
+    background: rgba(201,162,39,0.06);
+    border-left: 2px solid var(--cs-gold);
+    font-size: 0.75rem; color: var(--cs-gold2);
+    line-height: 1.5;
+  }
+  code {
+    font-family: monospace;
+    background: rgba(75,159,213,0.1);
+    padding: 1px 6px; border-radius: 3px;
+    font-size: 0.78rem; color: var(--cs-blue2);
+    border: 1px solid rgba(75,159,213,0.2);
+  }
+
+  /* PATTERN CARDS */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .pattern-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 18px;
+    transition: border-color 0.2s;
+  }
+  .pattern-card:hover { border-color: var(--cs-gold); }
+  .pattern-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .pattern-icon {
+    width: 36px; height: 36px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .pi-blue { background: rgba(75,159,213,0.15); border: 1px solid rgba(75,159,213,0.3); }
+  .pi-gold { background: rgba(201,162,39,0.15); border: 1px solid rgba(201,162,39,0.3); }
+  .pi-red { background: rgba(194,59,34,0.15); border: 1px solid rgba(194,59,34,0.3); }
+  .pi-purple { background: rgba(136,85,204,0.15); border: 1px solid rgba(136,85,204,0.3); }
+  .pi-pink { background: rgba(224,96,160,0.15); border: 1px solid rgba(224,96,160,0.3); }
+  .pattern-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 1px; color: #fff;
+    text-transform: uppercase;
+  }
+  .pattern-skin { font-size: 0.72rem; color: var(--muted); }
+  .pattern-body { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+  .pattern-price {
+    margin-top: 10px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--cs-gold2);
+  }
+
+  /* PLATFORMS TABLE */
+  .plat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .plat-table th {
+    text-align: left;
+    padding: 10px 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.73rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: rgba(20,26,34,0.5);
+  }
+  .plat-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(30,42,56,0.6);
+    vertical-align: middle;
+  }
+  .plat-table tr:last-child td { border-bottom: none; }
+  .plat-table tr:hover td { background: rgba(75,159,213,0.03); }
+  .plat-name { font-weight: 800; color: #fff; font-size: 0.9rem; }
+  .comm-chip {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 2px;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 1px;
+  }
+  .cc-bad { background: rgba(194,59,34,0.15); border: 1px solid rgba(194,59,34,0.35); color: #ff7755; }
+  .cc-mid { background: rgba(232,97,10,0.15); border: 1px solid rgba(232,97,10,0.3); color: #ff9944; }
+  .cc-good { background: rgba(91,168,94,0.15); border: 1px solid rgba(91,168,94,0.35); color: #7dcc80; }
+  .cc-best { background: rgba(75,159,213,0.15); border: 1px solid rgba(75,159,213,0.3); color: var(--cs-blue2); }
+  .plat-note { font-size: 0.76rem; color: var(--muted); }
+
+  /* ARBITRAGE */
+  .arb-steps { display: flex; flex-direction: column; gap: 0; }
+  .arb-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 0;
+    position: relative;
+  }
+  .arb-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 21px; top: 46px;
+    width: 2px;
+    height: calc(100% - 10px);
+    background: linear-gradient(180deg, var(--cs-blue), transparent);
+  }
+  .arb-left { display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
+  .arb-num {
+    width: 34px; height: 34px;
+    border-radius: 2px;
+    border: 1px solid var(--cs-blue);
+    background: rgba(75,159,213,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--cs-blue2); z-index: 1;
+  }
+  .arb-body {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+  }
+  .arb-body strong { display: block; font-size: 0.9rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .arb-body p { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+  .arb-profit {
+    display: inline-block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 2px;
+    background: rgba(91,168,94,0.15);
+    border: 1px solid rgba(91,168,94,0.3);
+    color: #7dcc80;
+    margin-top: 6px;
+  }
+
+  /* WARNING CARDS */
+  .warn-grid { display: flex; flex-direction: column; gap: 10px; }
+  .warn-item {
+    display: flex; gap: 14px;
+    background: rgba(194,59,34,0.06);
+    border: 1px solid rgba(194,59,34,0.2);
+    border-radius: 4px;
+    padding: 14px 16px;
+    align-items: flex-start;
+  }
+  .warn-icon {
+    width: 32px; height: 32px;
+    border-radius: 2px;
+    background: rgba(194,59,34,0.2);
+    border: 1px solid rgba(194,59,34,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .warn-item strong { display: block; font-size: 0.88rem; font-weight: 800; color: #ff8866; margin-bottom: 4px; }
+  .warn-item p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+  /* TOOLS */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--cs-blue);
+    border-radius: 0 0 4px 4px;
+    padding: 14px 16px;
+    transition: border-top-color 0.2s;
+  }
+  .tool-card:hover { border-top-color: var(--cs-gold); }
+  .tool-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 1px; color: #fff;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .tool-free {
+    display: inline-block;
+    font-size: 0.65rem; font-weight: 700;
+    padding: 1px 7px; border-radius: 2px; margin-left: 6px;
+    font-family: 'Rajdhani', sans-serif; letter-spacing: 1px;
+    background: rgba(91,168,94,0.15); border: 1px solid rgba(91,168,94,0.3);
+    color: #7dcc80; vertical-align: middle;
+  }
+  .tool-desc { font-size: 0.77rem; color: var(--muted); line-height: 1.55; }
+
+  /* CHECKLIST */
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 8px;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 2px; padding: 10px 13px;
+    font-size: 0.8rem; color: var(--text);
+  }
+  .check-box {
+    width: 18px; height: 18px; border-radius: 2px;
+    background: rgba(75,159,213,0.15);
+    border: 1px solid rgba(75,159,213,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 11px; color: var(--cs-blue2); font-weight: 900;
+  }
+
+  /* COMPARISON BLOCK */
+  .compare-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .compare-header {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    background: var(--card2);
+    border-bottom: 1px solid var(--border);
+  }
+  .ch-cell {
+    padding: 10px 16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .compare-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid rgba(30,42,56,0.5);
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row:hover .cr-cell { background: rgba(75,159,213,0.03); }
+  .cr-cell { padding: 11px 16px; font-size: 0.8rem; }
+  .cr-label { color: var(--text); font-weight: 700; }
+  .cr-good { color: #7dcc80; }
+  .cr-bad { color: #ff7755; }
+  .cr-mid { color: var(--cs-gold2); }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(75,159,213,0.05);
+    border: 1px solid rgba(75,159,213,0.2);
+    border-left: 3px solid var(--cs-blue);
+    border-radius: 0 4px 4px 0;
+    padding: 14px 18px;
+    font-size: 0.83rem; color: #a0c8e8;
+    line-height: 1.7; margin-top: 12px;
+  }
+  .warn-box {
+    background: rgba(194,59,34,0.06);
+    border: 1px solid rgba(194,59,34,0.2);
+    border-left: 3px solid var(--cs-red);
+    border-radius: 0 4px 4px 0;
+    padding: 14px 18px;
+    font-size: 0.83rem; color: #e8a898;
+    line-height: 1.7; margin-top: 12px;
+  }
+
+  /* FOOTER */
+  .guide-footer {
+    text-align: center;
+    margin-top: 60px; padding-top: 28px;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.78rem; line-height: 1.9;
+    position: relative;
+  }
+  .guide-footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(75,159,213,0.3), rgba(201,162,39,0.3), transparent);
+  }
+  .guide-footer span { color: var(--cs-gold2); font-weight: 700; }
+  .guide-footer .cs2mark {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--cs-blue2);
+    font-weight: 700;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .info-card, .pattern-card, .tool-card, .warn-item { animation: fadeUp 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Playerok Guide Series</div>
+  <h1><span class="cs">CS</span><span class="two">2</span></h1>
+  <div class="hero-title2">Полный гайд по трейдингу скинами</div>
+  <p class="hero-sub">Float Value, паттерны, арбитраж, как читать описания продавцов, где покупать выгодно и как не облажаться. Всё что нужно чтобы никогда не переплачивать.</p>
+  <div class="hero-badges">
+    <div class="hb hb-blue">Float Value</div>
+    <div class="hb hb-gold">Паттерны</div>
+    <div class="hb hb-blue">Арбитраж</div>
+    <div class="hb hb-red">Мошенники</div>
+    <div class="hb hb-gold">Площадки</div>
+    <div class="hb hb-blue">Стикеры</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- FLOAT VALUE -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Float Value — что это и почему важно</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">01</div>
+  </div>
+
+  <div class="info-box" style="margin-top:0; margin-bottom:16px;">
+    Float Value — числовой показатель износа скина от <strong>0.00 до 1.00</strong>. Фиксируется в момент создания предмета и <strong>не меняется никогда</strong> — ни от игры, ни от обменов, ни от времени. Два одинаковых AWP | Asiimov с разным float могут стоить в 2–5 раз по-разному.
+  </div>
+
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 16px;">
+    <table class="float-table">
+      <thead>
+        <tr>
+          <th>Качество</th>
+          <th>Диапазон Float</th>
+          <th>Влияние на цену</th>
+          <th>Что важно знать</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="wear w-fn">Factory New</span></td>
+          <td><span class="float-val">0.00 — 0.07</span></td>
+          <td><span class="price-impact pi-up">Максимальная</span></td>
+          <td class="float-note">Чистый вид, яркие цвета. FN с float 0.001 стоит заметно дороже FN с 0.069</td>
+        </tr>
+        <tr>
+          <td><span class="wear w-mw">Minimal Wear</span></td>
+          <td><span class="float-val">0.07 — 0.15</span></td>
+          <td><span class="price-impact pi-up">Высокая</span></td>
+          <td class="float-note">Незначительные царапины. Хороший баланс цена/вид</td>
+        </tr>
+        <tr>
+          <td><span class="wear w-ft">Field-Tested</span></td>
+          <td><span class="float-val">0.15 — 0.37</span></td>
+          <td><span class="price-impact pi-mid">Средняя</span></td>
+          <td class="float-note">Заметные потёртости. Самая популярная категория у бюджетных покупателей</td>
+        </tr>
+        <tr>
+          <td><span class="wear w-ww">Well-Worn</span></td>
+          <td><span class="float-val">0.37 — 0.44</span></td>
+          <td><span class="price-impact pi-down">Низкая</span></td>
+          <td class="float-note">Выраженный износ. Ценится на некоторых скинах (BS Asiimov, WW Fade — особые случаи)</td>
+        </tr>
+        <tr>
+          <td><span class="wear w-bs">Battle-Scarred</span></td>
+          <td><span class="float-val">0.44 — 1.00</span></td>
+          <td><span class="price-impact pi-down">Минимальная</span></td>
+          <td class="float-note">Сильный износ. AWP Asiimov BS — исключение, ценится за уникальный вид белой части</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="ic-emoji">🔍</span>
+      <div class="ic-title">Как проверить Float</div>
+      <p class="ic-body">Откры Steam → Инвентарь → скин → кнопка Inspect. В игре в левом нижнем углу наведи на круглый значок — увидишь Float и Pattern Index. Или используй сайт <code>csgofloat.com</code> — вставь ссылку Inspect.</p>
+      <div class="ic-tip">Float виден не только у себя — можно проверить любой скин у продавца через кнопку Inspect в маркете.</div>
+    </div>
+    <div class="info-card">
+      <span class="ic-emoji">💰</span>
+      <div class="ic-title">Float внутри категории</div>
+      <p class="ic-body">Два скина с одинаковым качеством "Прямо с завода" могут сильно отличаться по цене. Float 0.001 — топ, продаётся с премией. Float 0.069 — нижняя граница FN, стоит как обычный FN. Разница может быть 20–50%.</p>
+      <div class="ic-tip">Исключения: AWP Asiimov BS ценится именно за высокий float — чем выше, тем больше белого на скине.</div>
+    </div>
+    <div class="info-card">
+      <span class="ic-emoji">⚠️</span>
+      <div class="ic-title">Float не влияет на геймплей</div>
+      <p class="ic-body">Float — только косметика. Урон, точность, скорость — всё одинаково. Скин не изнашивается от игры. Купил с float 0.15 — через 1000 часов игры будет тот же 0.15. Это чисто визуальная характеристика.</p>
+    </div>
+  </div>
+
+  <!-- ПАТТЕРНЫ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Паттерны — скрытая ценность скина</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">02</div>
+  </div>
+
+  <div class="info-box" style="margin-top:0; margin-bottom:16px;">
+    Паттерн (Pattern Index / Seed) — число от 0 до 999, которое определяет как текстура "ложится" на 3D-модель. Два одинаковых скина с одним качеством могут иметь совершенно разный вид — и разную цену. Паттерн присваивается при создании и не меняется никогда.
+  </div>
+
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="pattern-icon pi-blue">💎</div>
+        <div>
+          <div class="pattern-name">Blue Gem</div>
+          <div class="pattern-skin">AK-47 Поверхностная закалка</div>
+        </div>
+      </div>
+      <p class="pattern-body">Паттерн 661 — знаменитый "Blue Gem". Максимально синий AK без примесей других цветов. Самый желанный паттерн в истории CS. Существует в единственном экземпляре каждого номера.</p>
+      <div class="pattern-price">Обычный AK Case Hardened: ~$100 → Blue Gem 661: $50,000–$100,000+</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="pattern-icon pi-gold">✨</div>
+        <div>
+          <div class="pattern-name">100% Fade</div>
+          <div class="pattern-skin">Ножи, пистолеты</div>
+        </div>
+      </div>
+      <p class="pattern-body">Градиент Fade — от жёлтого до фиолетового. Ценится процент "фейда" — сколько фиолетового присутствует. 100% Fade = максимум фиолетового = максимальная цена. 80% Fade заметно дешевле.</p>
+      <div class="pattern-price">Разница 80% vs 100% Fade: 20–40% к цене</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="pattern-icon pi-purple">🔮</div>
+        <div>
+          <div class="pattern-name">Doppler Phases</div>
+          <div class="pattern-skin">Ножи Doppler</div>
+        </div>
+      </div>
+      <p class="pattern-body">Doppler имеет 4 фазы (Phase 1–4) и особые: Sapphire (чисто синий), Ruby (чисто красный), Black Pearl (чёрный). Sapphire и Ruby стоят в 5–10 раз дороже обычных фаз.</p>
+      <div class="pattern-price">Phase 4 ~$400 → Sapphire $2,000–5,000+</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="pattern-icon pi-red">🕸️</div>
+        <div>
+          <div class="pattern-name">Crimson Web</div>
+          <div class="pattern-skin">Ножи Crimson Web</div>
+        </div>
+      </div>
+      <p class="pattern-body">Ценятся паутины по центру лезвия. Чем больше "паутин" и чем они симметричнее — тем дороже. "Single Web" (одна паутина по центру) — топ для коллекционеров.</p>
+      <div class="pattern-price">Обычный Crimson Web → Single Web: до 3× к цене</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="pattern-icon pi-pink">🌸</div>
+        <div>
+          <div class="pattern-name">Marble Fade</div>
+          <div class="pattern-skin">Ножи Marble Fade</div>
+        </div>
+      </div>
+      <p class="pattern-body">Ищут "Fire & Ice" — паттерн где чётко делится красный и синий. Максимально редкое и дорогое сочетание. Обычный Marble Fade — красота, Fire & Ice — коллекционная ценность.</p>
+      <div class="pattern-price">Обычный Marble Fade → Fire & Ice: 2–5× к цене</div>
+    </div>
+    <div class="pattern-card">
+      <div class="pattern-head">
+        <div class="pattern-icon pi-blue">🎯</div>
+        <div>
+          <div class="pattern-name">Case Hardened (ножи)</div>
+          <div class="pattern-skin">Все виды ножей Case Hardened</div>
+        </div>
+      </div>
+      <p class="pattern-body">На ножах Case Hardened Blue Gem ещё ценнее. Ищут максимально синюю рукоять и лезвие. Существуют "тир-листы" паттернов от 1 до 3. Тир-1 Blue Gem нож — десятки тысяч долларов.</p>
+      <div class="pattern-price">Обычный нож CH → Blue Gem T1: 20–50× к цене</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    ⚠️ <strong>Важно про паттерны:</strong> большинство скинов НЕ имеют значимых паттернов. Asiimov, Redline, Neo-Noir — у них паттерн не влияет на цену. Паттерны важны только для Case Hardened, Fade, Doppler, Marble Fade, Crimson Web и некоторых других. Не переплачивай за "редкий паттерн" если продавец не может объяснить почему он редкий.
+  </div>
+
+  <!-- РЕДКОСТЬ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Редкость скинов — как читать цвета</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">03</div>
+  </div>
+
+  <div class="rarity-grid">
+    <div class="rarity-card rc-white">
+      <div style="background:#aaa;" class="rarity-tag"></div>
+      <div class="rarity-name">Ширпотреб</div>
+      <div class="rarity-en">Consumer Grade</div>
+    </div>
+    <div class="rarity-card rc-lblue">
+      <div style="background:#4d79ff;" class="rarity-tag"></div>
+      <div class="rarity-name">Промышл.</div>
+      <div class="rarity-en">Industrial Grade</div>
+    </div>
+    <div class="rarity-card rc-blue">
+      <div style="background:#4b69ff;" class="rarity-tag"></div>
+      <div class="rarity-name">Армейское</div>
+      <div class="rarity-en">Mil-Spec</div>
+    </div>
+    <div class="rarity-card rc-purple">
+      <div style="background:#8847ff;" class="rarity-tag"></div>
+      <div class="rarity-name">Запрещённое</div>
+      <div class="rarity-en">Restricted</div>
+    </div>
+    <div class="rarity-card rc-pink">
+      <div style="background:#d32ce6;" class="rarity-tag"></div>
+      <div class="rarity-name">Засекреченное</div>
+      <div class="rarity-en">Classified</div>
+    </div>
+    <div class="rarity-card rc-red">
+      <div style="background:#eb4b4b;" class="rarity-tag"></div>
+      <div class="rarity-name">Тайное</div>
+      <div class="rarity-en">Covert</div>
+    </div>
+    <div class="rarity-card rc-gold">
+      <div style="background:linear-gradient(90deg,#e4ae39,#ffd700);" class="rarity-tag"></div>
+      <div class="rarity-name">Редкое ★</div>
+      <div class="rarity-en">Rare (ножи, перчатки)</div>
+    </div>
+    <div class="rarity-card rc-contra">
+      <div style="background:linear-gradient(90deg,#e4ae39,#e35b00);" class="rarity-tag"></div>
+      <div class="rarity-name">Контрабанда</div>
+      <div class="rarity-en">M4A4 Howl (единственный)</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    💡 <strong>StatTrak™</strong> — счётчик убийств. Скины StatTrak™ стоят на 10–50% дороже обычных. На ножах StatTrak™ премия меньше — коллекционеры часто предпочитают обычные. <strong>Souvenir</strong> скины — с золотыми стикерами турниров, ценятся за историческую значимость.
+  </div>
+
+  <!-- СТИКЕРЫ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Стикеры — как они влияют на цену</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">04</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="ic-emoji">🏆</span>
+      <div class="ic-title">Katowice 2014 — самые дорогие</div>
+      <p class="ic-body">iBUYPOWER Holo Katowice 2014 — самый дорогой стикер в истории CS. Один стикер стоит тысячи долларов. Связан со скандалом о договорных матчах, что придало историческую ценность.</p>
+      <div class="ic-tip">Скин с четырьмя катовице 2014 может стоить $1 млн+. В 2025 году такой инвентарь был продан за рекордную сумму.</div>
+    </div>
+    <div class="info-card">
+      <span class="ic-emoji">✨</span>
+      <div class="ic-title">Типы стикеров</div>
+      <p class="ic-body">Paper — обычные. Glimmer — с блеском. Holo — с голографией. Foil — с фольгой. Gold — золотые. Чем выше качество стикера — тем дороже. Holo и Foil на дорогих стикерах = значительная надбавка к цене.</p>
+    </div>
+    <div class="info-card">
+      <span class="ic-emoji">📍</span>
+      <div class="ic-title">Позиция на скине</div>
+      <p class="ic-body">Стикер на хорошей позиции (по центру, на стволе, видно при прицеливании) добавляет ценности. Стикер "в углу" или "под рукой" — ценится меньше. Для "крафта" важны все 4 слота.</p>
+      <div class="ic-tip">"Крафт" — скин с одинаковыми редкими стикерами на всех 4 позициях. Крафты стоят значительно дороже суммы стикеров.</div>
+    </div>
+    <div class="info-card">
+      <span class="ic-emoji">⚠️</span>
+      <div class="ic-title">Стёртые стикеры</div>
+      <p class="ic-body">Стикеры можно стирать (scrape) — появляется эффект "облезшей краски". Стёртые стикеры ЗНАЧИТЕЛЬНО дешевле нестёртых. При покупке всегда проверяй процент износа стикера через Inspect.</p>
+      <div class="ic-tip">Продавцы иногда не указывают что стикеры стёртые. Всегда инспекти скин перед покупкой дорогих экземпляров.</div>
+    </div>
+  </div>
+
+  <!-- ПЛОЩАДКИ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Площадки — где покупать и продавать</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">05</div>
+  </div>
+
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 14px;">
+    <table class="plat-table">
+      <thead>
+        <tr>
+          <th>Площадка</th>
+          <th>Комиссия</th>
+          <th>Для кого</th>
+          <th>Особенности</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="plat-name">Steam Market</span></td>
+          <td><span class="comm-chip cc-bad">15%</span></td>
+          <td class="plat-note">Новички, безопасность</td>
+          <td class="plat-note">Самые высокие цены. Деньги только на Steam баланс. Самый безопасный вариант</td>
+        </tr>
+        <tr>
+          <td><span class="plat-name">Buff163</span></td>
+          <td><span class="comm-chip cc-best">2.5%</span></td>
+          <td class="plat-note">Профи трейдеры</td>
+          <td class="plat-note">Самые низкие цены покупки — эталон цены на рынке. Китайская площадка, нужен VPN. Вывод на карту</td>
+        </tr>
+        <tr>
+          <td><span class="plat-name">CS.MONEY</span></td>
+          <td><span class="comm-chip cc-mid">5–7%</span></td>
+          <td class="plat-note">Обмены и покупка</td>
+          <td class="plat-note">Удобный обмен скинами. Автоматические боты. Цены выше Buff, но ниже Steam</td>
+        </tr>
+        <tr>
+          <td><span class="plat-name">Skinport</span></td>
+          <td><span class="comm-chip cc-mid">5%</span></td>
+          <td class="plat-note">Продажа за реал</td>
+          <td class="plat-note">Вывод реальных денег на карту или PayPal. Цены немного ниже Steam. Быстро</td>
+        </tr>
+        <tr>
+          <td><span class="plat-name">DMarket</span></td>
+          <td><span class="comm-chip cc-mid">5%</span></td>
+          <td class="plat-note">Купить/продать</td>
+          <td class="plat-note">Хороший выбор, реальный вывод. Ценовой агрегатор показывает цены со всех платформ</td>
+        </tr>
+        <tr>
+          <td><span class="plat-name">Funpay / Playerok</span></td>
+          <td><span class="comm-chip cc-good">3–5%</span></td>
+          <td class="plat-note">P2P покупка</td>
+          <td class="plat-note">Живые продавцы. Можно торговаться. Риск — проверяй репутацию продавца</td>
+        </tr>
+        <tr>
+          <td><span class="plat-name">Trade между игроками</span></td>
+          <td><span class="comm-chip cc-best">0%</span></td>
+          <td class="plat-note">Опытные трейдеры</td>
+          <td class="plat-note">Нулевая комиссия. Максимальный риск мошенничества. Только с проверенными людьми</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="compare-wrap">
+    <div class="compare-header">
+      <div class="ch-cell">Параметр</div>
+      <div class="ch-cell">Steam Market</div>
+      <div class="ch-cell">Buff163 / Сторонние</div>
+    </div>
+    <div class="compare-row">
+      <div class="cr-cell cr-label">Цена покупки</div>
+      <div class="cr-cell cr-bad">На 15–30% выше рынка</div>
+      <div class="cr-cell cr-good">Эталонная рыночная цена</div>
+    </div>
+    <div class="compare-row">
+      <div class="cr-cell cr-label">Безопасность</div>
+      <div class="cr-cell cr-good">Максимальная</div>
+      <div class="cr-cell cr-mid">Средняя (зависит от площадки)</div>
+    </div>
+    <div class="compare-row">
+      <div class="cr-cell cr-label">Вывод денег</div>
+      <div class="cr-cell cr-bad">Только Steam баланс</div>
+      <div class="cr-cell cr-good">Реальные деньги на карту</div>
+    </div>
+    <div class="compare-row">
+      <div class="cr-cell cr-label">Выбор скинов</div>
+      <div class="cr-cell cr-good">Огромный</div>
+      <div class="cr-cell cr-good">Огромный</div>
+    </div>
+  </div>
+
+  <!-- АРБИТРАЖ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Арбитраж — зарабатываем на разнице цен</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">06</div>
+  </div>
+
+  <div class="arb-steps">
+    <div class="arb-step">
+      <div class="arb-left"><div class="arb-num">1</div></div>
+      <div class="arb-body">
+        <strong>Межплатформенный арбитраж — самая популярная схема</strong>
+        <p>Покупаешь скин на Buff163 (самые низкие цены) → продаёшь на Steam Market или другой площадке где дороже. Разница цен за вычетом комиссий — твоя прибыль. Пример: купил AK Redline FT на Buff за $8, продал на Steam за $11 = +$3 минус 15% комиссии.</p>
+        <div class="arb-profit">Средняя маржа: 5–20% после комиссий</div>
+      </div>
+    </div>
+    <div class="arb-step">
+      <div class="arb-left"><div class="arb-num">2</div></div>
+      <div class="arb-body">
+        <strong>Охота за редким Float — найти недооценённый скин</strong>
+        <p>Ищешь FN скины с очень низким float среди обычных лотов. Боты или неопытные продавцы иногда выставляют FN с float 0.001–0.005 по цене обычного FN. Используй <code>csgofloat.com</code> для поиска — задаёшь параметры и ищешь дешёвые лоты с топ-float.</p>
+        <div class="arb-profit">Потенциальная маржа: 20–100%</div>
+      </div>
+    </div>
+    <div class="arb-step">
+      <div class="arb-left"><div class="arb-num">3</div></div>
+      <div class="arb-body">
+        <strong>Инвестиции в кейсы — долгосрочная стратегия</strong>
+        <p>Кейсы которые убирают из ротации начинают расти в цене — количество на рынке уменьшается, спрос остаётся. Покупаешь запас кейсов пока они дёшевы → продаёшь через 6–12 месяцев дороже. Не требует ежедневного мониторинга.</p>
+        <div class="arb-profit">Средняя доходность: 30–100% за год на правильных кейсах</div>
+      </div>
+    </div>
+    <div class="arb-step">
+      <div class="arb-left"><div class="arb-num">4</div></div>
+      <div class="arb-body">
+        <strong>Торговля вокруг событий — покупай до хайпа</strong>
+        <p>Перед мажорными турнирами скины с наклейками этих турниров дорожают. После обновлений буфиков на оружие — скины этого оружия дорожают. Следи за расписанием турниров и патч-нотами. Покупай заранее, продавай на пике хайпа.</p>
+        <div class="arb-profit">Зависит от события: 10–200%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    📊 <strong>Важно про комиссии:</strong> Steam берёт 15% (5% Valve + 10% разработчику). Сторонние площадки — 2.5–7%. При расчёте арбитража всегда закладывай комиссию. Пример: купил за $10, продаёшь за $12 на Steam — получаешь $10.20 после комиссии. Реальная прибыль: $0.20. Учитывай это в каждой сделке.
+  </div>
+
+  <!-- КАК ЧИТАТЬ ПРОДАВЦОВ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Как читать описания продавцов</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">07</div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="ic-emoji">📝</span>
+      <div class="ic-title">Что означают аббревиатуры</div>
+      <p class="ic-body"><code>FN</code> — Factory New | <code>MW</code> — Minimal Wear | <code>FT</code> — Field-Tested | <code>WW</code> — Well-Worn | <code>BS</code> — Battle-Scarred | <code>ST</code> — StatTrak | <code>Sov</code> — Souvenir | <code>FL</code> — Float | <code>P</code> / <code>Pat</code> — Pattern</p>
+      <div class="ic-tip">Пример описания: "AK Case Hardened FN ST FL:0.003 P:661" = AK Case Hardened Factory New StatTrak с float 0.003 и Blue Gem паттерном 661</div>
+    </div>
+    <div class="info-card">
+      <span class="ic-emoji">🎯</span>
+      <div class="ic-title">Красные флаги в описаниях</div>
+      <p class="ic-body">"Редкий паттерн" без объяснения номера — проверяй сам. "Очень низкий float" — уточняй точное значение. "Лучший в мире" — субъективно, требует проверки. Продавец не даёт Inspect-ссылку — подозрительно.</p>
+      <div class="ic-tip">Попроси Inspect Link перед любой крупной покупкой. Честный продавец всегда предоставит.</div>
+    </div>
+    <div class="info-card">
+      <span class="ic-emoji">📊</span>
+      <div class="ic-title">Как проверить адекватность цены</div>
+      <p class="ic-body">1. Смотри цену на Steam Market. 2. Сравни с Buff163 (эталон). 3. Проверь PriceEmpire.com — агрегирует цены со всех площадок. 4. Изучи историю цен — 30/90 дней. Если цена продавца выше Steam — он переоценил.</p>
+    </div>
+    <div class="info-card">
+      <span class="ic-emoji">🔢</span>
+      <div class="ic-title">Как проверить паттерн</div>
+      <p class="ic-body">Получи Inspect Link скина → вставь на <code>csgofloat.com</code> → увидишь точный float и pattern index. Сравни номер паттерна с известными топ-паттернами для этого скина (гугли "AK Case Hardened pattern tier list").</p>
+    </div>
+  </div>
+
+  <!-- МОШЕННИКИ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Подводные камни и схемы мошенников</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">08</div>
+  </div>
+
+  <div class="warn-grid">
+    <div class="warn-item">
+      <div class="warn-icon">🎭</div>
+      <div>
+        <strong>Фейковые скриншоты</strong>
+        <p>Мошенник показывает скрин с хорошим float или паттерном — но это другой скин. При покупке получаешь совсем не то что на картинке. <strong>Решение:</strong> всегда проверяй Inspect Link (не скрин, а именно ссылку на инспект) через csgofloat.com. Никогда не покупай только по скриншоту.</p>
+      </div>
+    </div>
+    <div class="warn-item">
+      <div class="warn-icon">🔄</div>
+      <div>
+        <strong>Подмена в последний момент</strong>
+        <p>В окне обмена Steam выдаётся настоящий скин, но в последнюю секунду мошенник меняет его на похожий. Внимательно смотришь на то что получаешь — и принимаешь. <strong>Решение:</strong> всегда перепроверяй название, float и качество в окне обмена. Не спеши жать "принять".</p>
+      </div>
+    </div>
+    <div class="warn-item">
+      <div class="warn-icon">🔑</div>
+      <div>
+        <strong>Фишинг через API-ключ</strong>
+        <p>Переходишь по ссылке на фейковый сайт → вводишь данные Steam → мошенник получает API-ключ → видит все твои трейд-предложения и может перехватить их. <strong>Решение:</strong> регулярно проверяй наличие API-ключа на steamcommunity.com/dev/apikey. Если нашёл — смени пароль и отзови ключ.</p>
+      </div>
+    </div>
+    <div class="warn-item">
+      <div class="warn-icon">📉</div>
+      <div>
+        <strong>Pump & Dump манипуляция</strong>
+        <p>Группа трейдеров скупает скин → цена растёт → ты видишь "рост" и покупаешь → они продают на пике → цена падает → ты в убытке. <strong>Решение:</strong> не покупай скин только потому что видишь резкий рост без очевидной причины (обновление, турнир). Изучи историю цен за 30–90 дней.</p>
+      </div>
+    </div>
+    <div class="warn-item">
+      <div class="warn-icon">🤝</div>
+      <div>
+        <strong>"Middleman" скам</strong>
+        <p>Предлагают посредника для "безопасной" сделки — на деле это сообщник мошенника. Получает скин якобы для проверки → исчезает. <strong>Решение:</strong> используй только официальные платформы со встроенной системой гарантий. Никогда не передавай скин "посреднику" которого не знаешь лично.</p>
+      </div>
+    </div>
+    <div class="warn-item">
+      <div class="warn-icon">👤</div>
+      <div>
+        <strong>Признаки подозрительного продавца</strong>
+        <p>Приватный профиль без игровых часов. Аккаунт создан недавно (смотри дату создания). Уровень Steam 0–5. Предлагает цену сильно ниже рынка. Торопит с принятием трейда. Просит написать в Discord/Telegram для "безопасной сделки".</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ИНСТРУМЕНТЫ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Инструменты трейдера — обязательный арсенал</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">09</div>
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-name">CSFloat <span class="tool-free">FREE</span></div>
+      <p class="tool-desc">Главный инструмент. Проверка float и паттерна любого скина через Inspect Link. Поиск по параметрам — ищи скины с float ниже 0.01 по всему рынку. Расширение для браузера.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">PriceEmpire <span class="tool-free">FREE</span></div>
+      <p class="tool-desc">Агрегатор цен. Показывает стоимость одного скина на всех площадках сразу — Steam, Buff, CS.Money, Skinport и др. Незаменим для поиска лучшей цены и арбитража.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Buff163 <span class="tool-free">FREE</span></div>
+      <p class="tool-desc">Китайская площадка с самыми низкими ценами — эталон рыночной стоимости. Нужен VPN. Используй как reference-point для понимания реальной цены любого скина.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">SteamAnalyst <span class="tool-free">FREE</span></div>
+      <p class="tool-desc">История цен на Steam Market. Графики за 30, 90 дней и год. Видишь тренды, сезонность, реакцию на обновления. Обязателен для инвестиционных решений.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">CSGOStats / Liquipedia <span class="tool-free">FREE</span></div>
+      <p class="tool-desc">Расписание турниров CS2. Нужен чтобы отслеживать мажоры и RMR — именно перед ними и во время скины с наклейками дорожают. Планируй покупки заранее.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-name">Pattern DB Sites <span class="tool-free">FREE</span></div>
+      <p class="tool-desc">Сайты с тир-листами паттернов (ищи "AK Case Hardened pattern tier list", "Doppler phases checker"). Помогают понять ценность паттерна перед покупкой скина с претензией на редкость.</p>
+    </div>
+  </div>
+
+  <!-- ЧЕКЛИСТ -->
+  <div class="sh">
+    <div class="sh-left"></div>
+    <h2>Чеклист покупателя — не облажаться</h2>
+    <div class="sh-line"></div>
+    <div class="sh-num">10</div>
+  </div>
+
+  <div class="checklist">
+    <div class="check-item"><div class="check-box">✓</div>Проверил цену на PriceEmpire.com</div>
+    <div class="check-item"><div class="check-box">✓</div>Сравнил с Buff163 (эталон цены)</div>
+    <div class="check-item"><div class="check-box">✓</div>Получил Inspect Link и проверил Float</div>
+    <div class="check-item"><div class="check-box">✓</div>Проверил паттерн (если важен)</div>
+    <div class="check-item"><div class="check-box">✓</div>Посмотрел состояние стикеров</div>
+    <div class="check-item"><div class="check-box">✓</div>Проверил профиль продавца (возраст аккаунта, уровень, отзывы)</div>
+    <div class="check-item"><div class="check-box">✓</div>Изучил историю цен (30–90 дней)</div>
+    <div class="check-item"><div class="check-box">✓</div>Нет резкого роста без причины</div>
+    <div class="check-item"><div class="check-box">✓</div>Учёл комиссию в расчёте выгоды</div>
+    <div class="check-item"><div class="check-box">✓</div>Не тороплюсь — нет давления "купи сейчас"</div>
+    <div class="check-item"><div class="check-box">✓</div>Проверил API-ключ в Steam аккаунте</div>
+    <div class="check-item"><div class="check-box">✓</div>Двухфакторная аутентификация включена</div>
+  </div>
+
+  <div class="warn-box" style="margin-top: 16px;">
+    🎯 <strong>Главное правило трейдинга CS2:</strong> Нормальная цена — это цена на Buff163. Всё что дороже — это надбавка за удобство или безопасность платформы. Steam Market стоит дороже всех из-за 15% комиссии. Если продавец просит "рыночную цену Steam" — это не рыночная цена, это завышенная цена. Настоящая рыночная цена = Buff163.
+  </div>
+
+  <div class="guide-footer">
+    <div class="cs2mark">CS2</div>
+    <p><span>Полный гайд по трейдингу скинами</span></p>
+    <p>Float · Паттерны · Арбитраж · Площадки · Мошенники · Инструменты · Playerok Guide Series</p>
+  </div>
+
+</div>
+</body>
+</html>
